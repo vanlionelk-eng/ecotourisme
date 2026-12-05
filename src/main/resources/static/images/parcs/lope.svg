@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c177"/><stop offset="1" stop-color="#fde8c4"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="610" cy="120" r="46" fill="#fff6d6" opacity=".9"/>
+<path d="M0 300 Q150 230 320 290 T620 270 T800 300 V450 H0Z" fill="#b9a45a"/>
+<path d="M0 340 Q200 280 400 335 T800 320 V450 H0Z" fill="#8a9a4b"/>
+<path d="M0 390 Q250 340 500 385 T800 375 V450 H0Z" fill="#5f7d3a"/>
+<g transform="translate(160,300)"><rect x="-2" y="0" width="4" height="40" fill="#4a3320"/><ellipse cx="0" cy="0" rx="42" ry="12" fill="#3f6b2a"/></g><g transform="translate(560,292)"><rect x="-2" y="0" width="4" height="40" fill="#4a3320"/><ellipse cx="0" cy="0" rx="42" ry="12" fill="#3f6b2a"/></g><g transform="translate(690,305)"><rect x="-2" y="0" width="4" height="40" fill="#4a3320"/><ellipse cx="0" cy="0" rx="42" ry="12" fill="#3f6b2a"/></g>
+<text x="40" y="70" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1">Parc national de la Lopé</text>
+<text x="40" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#fff" opacity=".95">Savane, forêt et mandrills</text>
+</svg>

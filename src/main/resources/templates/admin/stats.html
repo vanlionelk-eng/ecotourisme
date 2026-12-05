@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Statistiques')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Fréquentation par parc</h1>
+  <p class="muted">Réservations annulées exclues.</p>
+  <table>
+    <tr><th>Parc</th><th>Réservations</th><th>Participants</th><th style="width:35%">Fréquentation</th></tr>
+    <tr th:each="s : ${stats}">
+      <td th:text="${s.parc.libelle}"></td>
+      <td th:text="${s.reservations}"></td>
+      <td th:text="${s.participants}"></td>
+      <td><div class="bar"><div th:style="'width:' + ${s.participants * 100 / max} + '%'"></div></div></td>
+    </tr>
+    <tr>
+      <th>Total</th><th th:text="${totalReservations}"></th><th th:text="${totalParticipants}"></th><th></th>
+    </tr>
+  </table>
+</main>
+</body>
+</html>
