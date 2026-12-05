@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Nouvelle réservation')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Réservation de groupe</h1>
+  <div class="card" style="margin-bottom:14px">
+    <strong th:text="${depart.circuit.nom}"></strong><br>
+    <span th:text="|Du ${depart.dateDebutFr} au ${depart.dateFinFr} · ${places} place(s) restante(s)|"></span><br>
+    <span class="muted" th:text="|Résident : ${depart.circuit.prixResident} FCFA · Non résident : ${depart.circuit.prixNonResident} FCFA · Acompte : 30 %|"></span>
+  </div>
+
+  <form method="get" th:action="@{/reservations/nouvelle}" style="display:flex;gap:8px;align-items:end;margin-bottom:14px">
+    <input type="hidden" name="departId" th:value="${depart.id}">
+    <div><label>Nombre de participants</label><input type="number" name="n" min="1" max="30" th:value="${n}"></div>
+    <button class="btn alt" type="submit">Mettre à jour</button>
+  </form>
+
+  <form class="box" th:action="@{/reservations}" th:object="${form}" method="post">
+    <div th:replace="~{fragments :: messages}"></div>
+    <div th:replace="~{fragments :: erreurs}"></div>
+    <input type="hidden" th:field="*{departId}">
+    <div th:if="${clients != null}">
+      <label>Client</label>
+      <select th:field="*{clientId}">
+        <option value="">— Choisir —</option>
+        <option th:each="c : ${clients}" th:value="${c.id}" th:text="|${c.nom} (${c.username})|"></option>
+      </select>
+    </div>
+    <h3>Participants</h3>
+    <div class="row" th:each="p, st : *{participants}">
+      <div><label th:text="|Nom ${st.count}|">Nom</label><input type="text" th:field="*{participants[__${st.index}__].nom}"></div>
+      <div><label>Prénom</label><input type="text" th:field="*{participants[__${st.index}__].prenom}"></div>
+      <div><label><input type="checkbox" th:field="*{participants[__${st.index}__].resident}"> Résident</label></div>
+    </div>
+    <p><button class="btn" type="submit">Créer la réservation</button>
+       <a class="btn alt" th:href="@{/}">Annuler</a></p>
+  </form>
+</main>
+</body>
+</html>

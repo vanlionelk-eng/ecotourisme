@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments :: head('Réservations')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Réservations</h1>
+  <div th:replace="~{fragments :: messages}"></div>
+  <p class="muted">Pour réserver, choisissez un départ sur la <a th:href="@{/}">page des circuits</a>.</p>
+  <p th:if="${#lists.isEmpty(reservations)}" class="muted">Aucune réservation.</p>
+  <table th:unless="${#lists.isEmpty(reservations)}">
+    <tr><th>N°</th><th sec:authorize="!hasRole('CLIENT')">Client</th><th>Circuit</th><th>Dates</th><th>Pers.</th><th>Total (FCFA)</th><th>Statut</th><th></th></tr>
+    <tr th:each="r : ${reservations}">
+      <td th:text="${r.id}"></td>
+      <td sec:authorize="!hasRole('CLIENT')" th:text="${r.client.nom}"></td>
+      <td th:text="${r.depart.circuit.nom}"></td>
+      <td th:text="|${r.depart.dateDebutFr} → ${r.depart.dateFinFr}|"></td>
+      <td th:text="${r.nombreParticipants}"></td>
+      <td th:text="${r.montantTotal}"></td>
+      <td><span class="badge" th:classappend="${r.statut.name() == 'ANNULEE'} ? 'ko'" th:text="${r.statut.libelle}"></span></td>
+      <td><a class="btn small" th:href="@{/reservations/{id}(id=${r.id})}">Voir</a></td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>
