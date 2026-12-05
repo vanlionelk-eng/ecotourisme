@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Avis')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Votre avis</h1>
+  <p th:text="|${r.depart.circuit.nom} — ${r.depart.dateDebutFr} → ${r.depart.dateFinFr}|"></p>
+  <form class="box" th:action="@{/avis}" th:object="${form}" method="post">
+    <div th:replace="~{fragments :: erreurs}"></div>
+    <input type="hidden" th:field="*{reservationId}">
+    <label>Note</label>
+    <select th:field="*{note}">
+      <option value="5">5 – Excellent</option>
+      <option value="4">4 – Très bien</option>
+      <option value="3">3 – Bien</option>
+      <option value="2">2 – Moyen</option>
+      <option value="1">1 – Décevant</option>
+    </select>
+    <label>Commentaire</label>
+    <textarea rows="4" th:field="*{commentaire}"></textarea>
+    <p><button class="btn" type="submit">Envoyer mon avis</button>
+       <a class="btn alt" th:href="@{/reservations/{id}(id=${r.id})}">Annuler</a></p>
+  </form>
+</main>
+</body>
+</html>
