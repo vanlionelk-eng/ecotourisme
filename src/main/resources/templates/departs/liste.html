@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Départs')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Calendrier des départs</h1>
+  <div th:replace="~{fragments :: messages}"></div>
+  <form method="get" th:action="@{/departs}" style="display:flex;gap:8px;align-items:end;margin-bottom:14px">
+    <div><label>Filtrer par mois</label><input type="month" name="mois" th:value="${mois}"></div>
+    <button class="btn" type="submit">Filtrer</button>
+    <a class="btn alt" th:href="@{/departs}">Tout afficher</a>
+    <a class="btn" th:href="@{/departs/nouveau}">+ Nouveau départ</a>
+  </form>
+  <table>
+    <tr><th>Circuit</th><th>Dates</th><th>Saison</th><th>Guide</th><th>Capacité</th><th>Places restantes</th><th></th></tr>
+    <tr th:each="d : ${departs}">
+      <td th:text="${d.circuit.nom}"></td>
+      <td th:text="|${d.dateDebutFr} → ${d.dateFinFr}|"></td>
+      <td th:text="${d.saison}"></td>
+      <td th:text="${d.guide != null} ? ${d.guide.nomComplet} : '— non affecté —'"></td>
+      <td th:text="${d.capacite}"></td>
+      <td th:text="${places[d.id]}"></td>
+      <td>
+        <a class="btn small" th:href="@{/departs/{id}/modifier(id=${d.id})}">Modifier</a>
+        <form class="inline" th:action="@{/departs/{id}/supprimer(id=${d.id})}" method="post"
+              onsubmit="return confirm('Supprimer ce départ ?');">
+          <button class="btn small danger" type="submit">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>
