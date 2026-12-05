@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Guides')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Guides</h1>
+  <div th:replace="~{fragments :: messages}"></div>
+  <p><a class="btn" th:href="@{/admin/guides/nouveau}">+ Nouveau guide</a></p>
+  <table>
+    <tr><th>Nom</th><th>Prénom</th><th>Téléphone</th><th></th></tr>
+    <tr th:each="g : ${guides}">
+      <td th:text="${g.nom}"></td>
+      <td th:text="${g.prenom}"></td>
+      <td th:text="${g.telephone}"></td>
+      <td>
+        <form class="inline" th:action="@{/admin/guides/{id}/supprimer(id=${g.id})}" method="post"
+              onsubmit="return confirm('Supprimer ce guide ?');">
+          <button class="btn small danger" type="submit">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>

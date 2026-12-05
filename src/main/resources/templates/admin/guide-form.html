@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Nouveau guide')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1>Nouveau guide</h1>
+  <form class="box" th:action="@{/admin/guides}" th:object="${form}" method="post">
+    <div th:replace="~{fragments :: messages}"></div>
+    <div th:replace="~{fragments :: erreurs}"></div>
+    <label>Nom</label>
+    <input type="text" th:field="*{nom}">
+    <label>Prénom</label>
+    <input type="text" th:field="*{prenom}">
+    <label>Téléphone</label>
+    <input type="text" th:field="*{telephone}">
+    <label>Nom d'utilisateur (compte du guide)</label>
+    <input type="text" th:field="*{username}">
+    <label>Mot de passe</label>
+    <input type="password" th:field="*{password}">
+    <p><button class="btn" type="submit">Enregistrer</button>
+       <a class="btn alt" th:href="@{/admin/guides}">Annuler</a></p>
+  </form>
+</main>
+</body>
+</html>

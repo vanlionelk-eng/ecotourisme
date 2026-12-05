@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Mon planning')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <h1 th:text="|Planning de ${guide.nomComplet}|">Planning</h1>
+  <p th:if="${#lists.isEmpty(departs)}" class="muted">Aucun départ ne vous est affecté pour le moment.</p>
+  <table th:unless="${#lists.isEmpty(departs)}">
+    <tr><th>Circuit</th><th>Parc</th><th>Dates</th><th>Participants inscrits</th></tr>
+    <tr th:each="d : ${departs}">
+      <td th:text="${d.circuit.nom}"></td>
+      <td th:text="${d.circuit.parc.libelle}"></td>
+      <td th:text="|${d.dateDebutFr} → ${d.dateFinFr}|"></td>
+      <td th:text="|${inscrits[d.id]} / ${d.capacite}|"></td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>
