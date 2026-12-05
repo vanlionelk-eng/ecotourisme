@@ -1,0 +1,28 @@
+package com.inptic.ecotourisme.dto;
+
+import jakarta.validation.constraints.*;
+import jakarta.validation.Valid;
+import java.math.BigDecimal;
+import java.util.*;
+import org.springframework.format.annotation.DateTimeFormat;
+import com.inptic.ecotourisme.entity.Parc;
+
+public class InscriptionForm {
+
+    @NotBlank(message = "Le nom est obligatoire.")
+    private String nom;
+
+    @Size(min = 3, message = "Le nom d'utilisateur doit contenir au moins 3 caractères.")
+    private String username;
+
+    @Size(min = 6, message = "Le mot de passe doit contenir au moins 6 caractères.")
+    private String password;
+
+    public String getNom() { return nom; }
+    public void setNom(String nom) { this.nom = nom; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:fragment="head(titre)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titre} + ' – Écotourisme'">Écotourisme</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="nav">
+  <a class="brand" th:href="@{/}">🌿 Écotourisme Gabon</a>
+  <div class="links">
+    <a th:href="@{/}">Circuits</a>
+    <a sec:authorize="hasAnyRole('ADMIN','AGENT')" th:href="@{/departs}">Départs</a>
+    <a sec:authorize="hasAnyRole('ADMIN','AGENT','CLIENT')" th:href="@{/reservations}">Réservations</a>
+    <a sec:authorize="hasRole('GUIDE')" th:href="@{/guide/planning}">Mon planning</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/circuits}">Gestion des circuits</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/guides}">Guides</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/stats}">Statistiques</a>
+  </div>
+  <div class="user">
+    <span sec:authorize="isAuthenticated()" sec:authentication="name">utilisateur</span>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+      <button class="btn small alt" type="submit">Déconnexion</button>
+    </form>
+    <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn small alt">Connexion</a>
+    <a sec:authorize="!isAuthenticated()" th:href="@{/inscription}" class="btn small alt">Inscription</a>
+  </div>
+</nav>
+<div th:fragment="messages">
+  <div class="alert ok" th:if="${succes}" th:text="${succes}"></div>
+  <div class="alert ko" th:if="${erreur}" th:text="${erreur}"></div>
+</div>
+<div th:fragment="erreurs">
+  <div class="alert ko" th:if="${#fields.hasErrors('*')}">
+    <div th:each="e : ${#fields.errors('*')}" th:text="${e}"></div>
+  </div>
+</div>
+</body>
+</html>
