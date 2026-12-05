@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd0b8"/><stop offset="1" stop-color="#d7efe3"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="610" cy="120" r="46" fill="#f4ffe9" opacity=".9"/>
+<path d="M0 300 Q150 230 320 290 T620 270 T800 300 V450 H0Z" fill="#2d6a4f"/>
+<path d="M0 340 Q200 280 400 335 T800 320 V450 H0Z" fill="#1b4332"/>
+<path d="M0 390 Q250 340 500 385 T800 375 V450 H0Z" fill="#14301f"/>
+<rect x="470" y="250" width="26" height="110" fill="#e8f6ff" opacity=".85"/><rect x="500" y="262" width="16" height="98" fill="#e8f6ff" opacity=".7"/><g transform="translate(90,352)"><rect x="-3" y="0" width="6" height="26" fill="#3b2a1a"/><circle cx="0" cy="-6" r="20" fill="#14532d"/></g><g transform="translate(150,362)"><rect x="-3" y="0" width="6" height="26" fill="#3b2a1a"/><circle cx="0" cy="-6" r="20" fill="#14532d"/></g><g transform="translate(230,348)"><rect x="-3" y="0" width="6" height="26" fill="#3b2a1a"/><circle cx="0" cy="-6" r="20" fill="#14532d"/></g><g transform="translate(690,350)"><rect x="-3" y="0" width="6" height="26" fill="#3b2a1a"/><circle cx="0" cy="-6" r="20" fill="#14532d"/></g><g transform="translate(740,360)"><rect x="-3" y="0" width="6" height="26" fill="#3b2a1a"/><circle cx="0" cy="-6" r="20" fill="#14532d"/></g>
+<text x="40" y="70" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1">Parc national d'Ivindo</text>
+<text x="40" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#fff" opacity=".95">Forêt primaire et chutes de Kongou</text>
+</svg>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments :: head('Circuit')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <img class="banner" th:src="@{${circuit.parc.image}}" th:alt="${circuit.parc.libelle}">
+  <h1 th:text="${circuit.nom}">Circuit</h1>
+  <p class="muted" th:text="|${circuit.parc.libelle} · ${circuit.dureeJours} jour(s) · ${circuit.capaciteMax} places max|"></p>
+  <p th:text="${circuit.description}"></p>
+  <p>Tarif résident : <strong th:text="|${circuit.prixResident} FCFA|"></strong> ·
+     Tarif non résident : <strong th:text="|${circuit.prixNonResident} FCFA|"></strong> (par personne)</p>
+
+  <h2>Prochains départs</h2>
+  <p th:if="${#lists.isEmpty(departs)}" class="muted">Aucun départ programmé.</p>
+  <table th:unless="${#lists.isEmpty(departs)}">
+    <tr><th>Dates</th><th>Saison</th><th>Places restantes</th><th></th></tr>
+    <tr th:each="d : ${departs}">
+      <td th:text="|${d.dateDebutFr} → ${d.dateFinFr}|"></td>
+      <td th:text="${d.saison}"></td>
+      <td th:text="${places[d.id]}"></td>
+      <td>
+        <a class="btn small" sec:authorize="hasAnyRole('CLIENT','AGENT')" th:if="${places[d.id] > 0}"
+           th:href="@{/reservations/nouvelle(departId=${d.id})}">Réserver</a>
+        <span class="badge ko" th:if="${places[d.id] <= 0}">Complet</span>
+      </td>
+    </tr>
+  </table>
+
+  <h2>Avis des clients
+    <small class="muted" th:if="${moyenne != null}" th:text="|(moyenne : ${#numbers.formatDecimal(moyenne, 1, 1)} / 5)|"></small>
+  </h2>
+  <p th:if="${#lists.isEmpty(avis)}" class="muted">Pas encore d'avis.</p>
+  <div class="card" style="margin-bottom:10px" th:each="a : ${avis}">
+    <strong th:text="|${a.note} / 5|"></strong>
+    <span class="muted" th:text="|— ${a.reservation.client.nom}, le ${a.dateAvisFr}|"></span>
+    <p th:text="${a.commentaire}"></p>
+  </div>
+  <a class="btn alt" th:href="@{/}">← Retour</a>
+</main>
+</body>
+</html>

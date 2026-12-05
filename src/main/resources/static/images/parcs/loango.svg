@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd1e8"/><stop offset="1" stop-color="#d9f3f7"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g)"/>
+<circle cx="610" cy="120" r="46" fill="#fff3b0" opacity=".9"/>
+<path d="M0 300 Q150 230 320 290 T620 270 T800 300 V450 H0Z" fill="#2c8f87"/>
+<path d="M0 340 Q200 280 400 335 T800 320 V450 H0Z" fill="#1f7a8c"/>
+<path d="M0 390 Q250 340 500 385 T800 375 V450 H0Z" fill="#f1dfae"/>
+<g transform="translate(110,330)"><rect x="-3" y="0" width="6" height="60" fill="#5b4631"/><path d="M0 0 Q-40 -10 -55 20 M0 0 Q40 -10 55 20 M0 0 Q-25 -35 -45 -30 M0 0 Q25 -35 45 -30" stroke="#1f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/></g><g transform="translate(690,325)"><rect x="-3" y="0" width="6" height="60" fill="#5b4631"/><path d="M0 0 Q-40 -10 -55 20 M0 0 Q40 -10 55 20 M0 0 Q-25 -35 -45 -30 M0 0 Q25 -35 45 -30" stroke="#1f7a3e" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<text x="40" y="70" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1">Parc national de Loango</text>
+<text x="40" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#fff" opacity=".95">Lagune, plage et pirogues</text>
+</svg>
