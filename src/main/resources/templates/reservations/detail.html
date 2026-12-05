@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments :: head('Réservation')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h1 th:text="|Réservation n° ${r.id}|">Réservation</h1>
+  <div class="card" style="margin-bottom:14px">
+    <p><strong th:text="${r.depart.circuit.nom}"></strong>
+       <span class="badge" th:classappend="${r.statut.name() == 'ANNULEE'} ? 'ko'" th:text="${r.statut.libelle}"></span></p>
+    <p th:text="|Du ${r.depart.dateDebutFr} au ${r.depart.dateFinFr} · ${r.depart.circuit.parc.libelle}|"></p>
+    <p th:text="|Guide : ${r.depart.guide != null ? r.depart.guide.nomComplet : 'à confirmer'}|"></p>
+    <p th:text="|Client : ${r.client.nom} · réservé le ${r.dateReservationFr}|"></p>
+    <p>Total : <strong th:text="|${r.montantTotal} FCFA|"></strong><br>
+       Acompte (30 %) : <strong th:text="|${r.acompte} FCFA|"></strong>
+       <span class="badge" th:if="${r.acomptePaye}">payé</span>
+       <span class="badge ko" th:unless="${r.acomptePaye}">à payer</span><br>
+       Reste à payer : <span th:text="|${r.resteAPayer} FCFA|"></span></p>
+  </div>
+
+  <h2>Participants</h2>
+  <table>
+    <tr><th>Nom</th><th>Prénom</th><th>Tarif</th><th>Prix (FCFA)</th></tr>
+    <tr th:each="p : ${r.participants}">
+      <td th:text="${p.nom}"></td>
+      <td th:text="${p.prenom}"></td>
+      <td th:text="${p.resident} ? 'Résident' : 'Non résident'"></td>
+      <td th:text="${p.prixApplique}"></td>
+    </tr>
+  </table>
+
+  <div class="card" th:if="${r.avis != null}" style="margin-bottom:14px">
+    <h3>Avis</h3>
+    <strong th:text="|${r.avis.note} / 5|"></strong>
+    <p th:text="${r.avis.commentaire}"></p>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <form th:if="${r.acompteDu}" th:action="@{/reservations/{id}/acompte(id=${r.id})}" method="post">
+      <button class="btn" type="submit" th:text="|Payer l'acompte (${r.acompte} FCFA)|">Payer l'acompte</button>
+    </form>
+    <form th:if="${r.annulable}" th:action="@{/reservations/{id}/annuler(id=${r.id})}" method="post"
+          onsubmit="return confirm('Annuler cette réservation ?');">
+      <button class="btn danger" type="submit">Annuler la réservation</button>
+    </form>
+    <a class="btn" sec:authorize="hasRole('CLIENT')" th:if="${r.avisPossible}"
+       th:href="@{/avis/nouveau(reservationId=${r.id})}">Donner mon avis</a>
+    <a class="btn alt" th:href="@{/reservations}">← Retour</a>
+  </div>
+  <p class="muted">Le paiement de l'acompte est simulé dans cette application (aucun paiement réel).</p>
+</main>
+</body>
+</html>
